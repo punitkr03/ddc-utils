@@ -1,5 +1,5 @@
 # Package spec for nFPM (https://nfpm.goreleaser.com/)
-# Expects VERSION and BUILD_DIR environment variables to be set.
+# Expects VERSION environment variable to be set and binaries built in ./build/.
 name: hdmi-ddc
 arch: amd64
 platform: linux
@@ -9,11 +9,11 @@ description: "Lightweight C++20 HDMI/DP DDC/CI monitor control CLI and Qt 6 syst
 license: "MIT"
 
 contents:
-  - src: "${BUILD_DIR}/hdmi-ddc"
+  - src: build/hdmi-ddc
     dst: /usr/bin/hdmi-ddc
     file_info:
       mode: 0755
-  - src: "${BUILD_DIR}/hdmi-ddc-tray"
+  - src: build/hdmi-ddc-tray
     dst: /usr/bin/hdmi-ddc-tray
     file_info:
       mode: 0755
