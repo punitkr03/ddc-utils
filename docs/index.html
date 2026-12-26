@@ -1536,7 +1536,6 @@
               <th>Symbol / Constant</th>
               <th>Hex</th>
               <th>Frame / Meaning</th>
-              <th>Status</th>
             </tr>
           </thead>
           <tbody>
@@ -1544,55 +1543,46 @@
               <td><code>DDC_ADDR_7BIT</code></td>
               <td><code>0x37</code></td>
               <td>I²C 7-bit slave address passed to <code>ioctl</code> (8-bit W <code>0x6E</code>, R <code>0x6F</code>)</td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>DDC_HOST_ADDR</code> / <code>REPLY_SEED</code></td>
               <td><code>0x51</code> / <code>0x50</code></td>
               <td>Byte 0 of host requests / XOR seed used to validate monitor replies</td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>I2C_SLAVE</code> / <code>I2C_SLAVE_FORCE</code></td>
               <td><code>0x0703</code> / <code>0x0706</code></td>
               <td>Linux <code>&lt;linux/i2c-dev.h&gt;</code> ioctls (use <code>0x0706</code> if driver marks addr busy)</td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_GET_VCP</code></td>
               <td><code>0x01</code></td>
               <td><code>51 82 01 &lt;vcp&gt; &lt;chk&gt;</code> → monitor returns 11B <code>0x02</code> reply</td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_VCP_REPLY</code></td>
               <td><code>0x02</code></td>
               <td><code>6E 88 02 &lt;rc&gt; &lt;vcp&gt; &lt;type&gt; &lt;mh&gt; &lt;ml&gt; &lt;sh&gt; &lt;sl&gt; &lt;chk&gt;</code></td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_SET_VCP</code></td>
               <td><code>0x03</code></td>
               <td><code>51 84 03 &lt;vcp&gt; &lt;sh&gt; &lt;sl&gt; &lt;chk&gt;</code> (write-only, 50 ms settle)</td>
-              <td><span class="tag tag-green">In use</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_TIMING_REQ</code></td>
               <td><code>0x07</code></td>
               <td>Declared by <code>MNT220</code> — queries active H/V sync timing</td>
-              <td><span class="tag tag-muted">Optional</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_SAVE_SETTINGS</code></td>
               <td><code>0x0C</code></td>
               <td><code>51 81 0C &lt;chk&gt;</code> — commits RAM settings to monitor NVRAM/EEPROM</td>
-              <td><span class="tag tag-amber">Planned (explicit)</span></td>
             </tr>
             <tr>
               <td><code>OPCODE_CAPS_REQ</code></td>
               <td><code>0xF3</code></td>
               <td><code>51 83 F3 &lt;off_h&gt; &lt;off_l&gt; &lt;chk&gt;</code> — streams ASCII MCCS capability chunks</td>
-              <td><span class="tag tag-blue">Planned C++</span></td>
             </tr>
           </tbody>
         </table>
