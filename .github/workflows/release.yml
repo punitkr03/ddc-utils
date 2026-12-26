@@ -90,4 +90,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PKG_VERSION: "${{ needs.build-rpm.outputs.version }}"
         run: |
-          gh release create "v${PKG_VERSION}" dist/* --target "$GITHUB_SHA" --latest --generate-notes
+          gh release create "v${PKG_VERSION}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --generate-notes
