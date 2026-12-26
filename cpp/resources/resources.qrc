@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file>hdmi-ddc.svg</file>
+  </qresource>
+</RCC>

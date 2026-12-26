@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HDMI DDC/CI Monitor Control
+Comment=Control external monitor brightness, contrast, volume, and input over DDC/CI
+Exec=hdmi-ddc-tray
+Icon=hdmi-ddc
+Terminal=false
+Categories=Settings;HardwareSettings;System;
+X-GNOME-Autostart-enabled=true

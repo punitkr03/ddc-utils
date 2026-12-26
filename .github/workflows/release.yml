@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-rpm:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: dnf install -y cmake gcc-c++ qt6-qtbase-devel curl tar
+      - name: Build & test
+        working-directory: cpp
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: Package RPM with nFPM
+        working-directory: cpp
+        env:
+          VERSION: "${{ github.ref_name }}"
+          BUILD_DIR: build
+        run: |
+          VERSION="${VERSION#v}"
+          export VERSION
+          curl -sSL https://github.com/goreleaser/nfpm/releases/latest/download/nfpm_Linux_x86_64.tar.gz | tar -xz -C /usr/local/bin nfpm
+          mkdir -p ../dist
+          nfpm package -f packaging/nfpm.yaml --packager rpm --target ../dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm
+          path: dist/*.rpm
+
+  build-deb:
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y cmake g++ qt6-base-dev curl tar ca-certificates
+      - name: Build & test
+        working-directory: cpp
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: Package DEB with nFPM
+        working-directory: cpp
+        env:
+          VERSION: "${{ github.ref_name }}"
+          BUILD_DIR: build
+        run: |
+          VERSION="${VERSION#v}"
+          export VERSION
+          curl -sSL https://github.com/goreleaser/nfpm/releases/latest/download/nfpm_Linux_x86_64.tar.gz | tar -xz -C /usr/local/bin nfpm
+          mkdir -p ../dist
+          nfpm package -f packaging/nfpm.yaml --packager deb --target ../dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: dist/*.deb
+
+  publish:
+    needs: [build-rpm, build-deb]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes

@@ -1,0 +1,20 @@
+# Build outputs
+cpp/build/
+build/
+dist/
+*.o
+*.a
+compile_commands.json
+
+# Packaging artifacts
+*.rpm
+*.deb
+
+# Local editor config
+.vscode/
+.idea/
+
+# OS / temp files
+*.swp
+*~
+.DS_Store
