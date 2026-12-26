@@ -2,7 +2,7 @@
 
 Lightweight **C++20 CLI** (`hdmi-ddc`) and **Qt 6 system tray app** (`hdmi-ddc-tray`) for controlling external HDMI/DisplayPort monitors on Linux over DDC/CI (`/dev/i2c-*`).
 
-> **Interactive visual guide:** [How DDC/CI Works With Modern Monitors](https://punitkr03.github.io/ddc-utils/) *(source in [`docs/index.html`](docs/index.html), includes a downloadable 1:1 LinkedIn summary GIF)*
+> **Interactive visual guide:** [How DDC/CI Works With Modern Monitors](https://punitkr03.github.io/ddc-utils/) *(source in [`docs/index.html`](docs/index.html))*
 
 ## Features
 - **Zero-dependency core (`ddc_core`):** Linux `<linux/i2c-dev.h>` transport (`0x37` slave, `0x6E` write / `0x50` reply XOR framing), DRM/EDID discovery, and chunked `0xF3` capabilities parsing.
