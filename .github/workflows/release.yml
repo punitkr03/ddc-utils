@@ -2,8 +2,8 @@ name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -12,8 +12,15 @@ jobs:
   build-rpm:
     runs-on: ubuntu-latest
     container: fedora:latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - name: Compute package version
+        id: ver
+        run: |
+          BASE_VER="$(sed -n 's/^project(hdmi_ddc VERSION \([^ ]*\).*/\1/p' cpp/CMakeLists.txt)"
+          echo "version=${BASE_VER}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
       - name: Install build dependencies
         run: dnf install -y cmake gcc-c++ qt6-qtbase-devel curl tar
       - name: Build & test
@@ -25,16 +32,14 @@ jobs:
       - name: Package RPM with nFPM
         working-directory: cpp
         env:
-          VERSION: "${{ github.ref_name }}"
+          VERSION: "${{ steps.ver.outputs.version }}"
           BUILD_DIR: build
         run: |
-          VERSION="${VERSION#v}"
-          export VERSION
           NFPM_VERSION="2.49.2"
           curl -fsSL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" | tar -xz -C /usr/local/bin nfpm
           mkdir -p ../dist
           nfpm package -f packaging/nfpm.yaml --packager rpm --target ../dist/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rpm
           path: dist/*.rpm
@@ -43,7 +48,12 @@ jobs:
     runs-on: ubuntu-latest
     container: ubuntu:24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - name: Compute package version
+        id: ver
+        run: |
+          BASE_VER="$(sed -n 's/^project(hdmi_ddc VERSION \([^ ]*\).*/\1/p' cpp/CMakeLists.txt)"
+          echo "version=${BASE_VER}.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
       - name: Install build dependencies
         run: |
           apt-get update
@@ -57,16 +67,14 @@ jobs:
       - name: Package DEB with nFPM
         working-directory: cpp
         env:
-          VERSION: "${{ github.ref_name }}"
+          VERSION: "${{ steps.ver.outputs.version }}"
           BUILD_DIR: build
         run: |
-          VERSION="${VERSION#v}"
-          export VERSION
           NFPM_VERSION="2.49.2"
           curl -fsSL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" | tar -xz -C /usr/local/bin nfpm
           mkdir -p ../dist
           nfpm package -f packaging/nfpm.yaml --packager deb --target ../dist/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: deb
           path: dist/*.deb
@@ -75,11 +83,13 @@ jobs:
     needs: [build-rpm, build-deb]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+          PKG_VERSION: "${{ needs.build-rpm.outputs.version }}"
+        run: |
+          gh release create "v${PKG_VERSION}" dist/* --target "$GITHUB_SHA" --latest --generate-notes
