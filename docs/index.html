@@ -3,15 +3,6 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>
-    (function () {
-      if (!window.matchMedia) return;
-      const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      const apply = () => document.documentElement.setAttribute("data-slashdocs-theme", mq.matches ? "dark" : "light");
-      apply();
-      if (mq.addEventListener) mq.addEventListener("change", apply);
-    })();
-  </script>
   <title>How DDC/CI Works With Modern Monitors — Animated Technical Guide &amp; C++ Architecture</title>
   <style>
     :root {
