@@ -18,7 +18,12 @@ Lightweight **C++20 CLI** (`hdmi-ddc`) and **Qt 6 system tray app** (`hdmi-ddc-t
 Paste this into Claude Code, Codex, Cursor, Antigravity, or any coding agent:
 
 ```text
-Read AGENTS.md in https://github.com/punitkr03/ddc-utils (clone it if not already local) and install hdmi-ddc and hdmi-ddc-tray for my Linux distro. Prefer the prebuilt .rpm/.deb from GitHub Releases if available (otherwise build from source with CMake), verify with read-only `hdmi-ddc detect --all` and `hdmi-ddc status`, and ask me before running any sudo commands or enabling autostart on login.
+Read AGENTS.md in https://github.com/punitkr03/ddc-utils (clone it if not
+already local) and install hdmi-ddc and hdmi-ddc-tray for my Linux distro.
+Prefer the prebuilt .rpm/.deb from GitHub Releases if available (otherwise
+build from source with CMake), verify with read-only `hdmi-ddc detect --all`
+and `hdmi-ddc status`, and ask me before running any sudo commands or
+enabling autostart on login.
 ```
 
 ### Option 2 — Download `.rpm` / `.deb` (GitHub Releases)
