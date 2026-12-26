@@ -11,7 +11,7 @@ Lightweight **C++20** CLI (`hdmi-ddc`) and **Qt 6 Widgets** system tray app (`hd
 ├── AGENTS.md
 ├── README.md
 ├── ddcutil_hdmi.sh                # Standalone Bash wrapper around ddcutil
-├── .github/workflows/release.yml  # Tag v* -> Fedora .rpm + Ubuntu 24.04 .deb release
+├── .github/workflows/release.yml  # Push/merge to main -> Fedora .rpm + Ubuntu 24.04 .deb release
 └── cpp/
     ├── CMakeLists.txt             # C++20 build (auto-skips tray if Qt6::Widgets is absent)
     ├── resources/

@@ -87,4 +87,4 @@ Pass `--force` to use `I2C_SLAVE_FORCE` (`0x0706`) if a driver reports the addre
 - `cpp/packaging/` — `hdmi-ddc.desktop`, `i2c-dev.conf` (`/etc/modules-load.d/`), `99-hdmi-ddc.rules` (`/etc/udev/rules.d/`), and `nfpm.yaml` (`.rpm` / `.deb`)
 
 ## Releases
-Pushing a `v*` tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds and tests in Fedora and Ubuntu 24.04 containers and publishes both `.rpm` and `.deb` packages to GitHub Releases.
+Every push or merge to `main` triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds and tests in Fedora and Ubuntu 24.04 containers and publishes both `.rpm` and `.deb` packages to GitHub Releases.
